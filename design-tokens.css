@@ -1,0 +1,54 @@
+/* Design tokens from DESIGN.md: airbnb (getdesign.md) */
+:root {
+  /* Colors */
+  --color-primary: #ff385c;
+  --color-primary-active: #e00b41;
+  --color-primary-disabled: #ffd1da;
+  --color-primary-error-text: #c13515;
+  --color-ink: #222222;
+  --color-body: #3f3f3f;
+  --color-muted: #6a6a6a;
+  --color-muted-soft: #929292;
+  --color-hairline: #dddddd;
+  --color-hairline-soft: #ebebeb;
+  --color-border-strong: #c1c1c1;
+  --color-canvas: #ffffff;
+  --color-surface-soft: #f7f7f7;
+  --color-surface-card: #ffffff;
+  --color-surface-strong: #f2f2f2;
+  --color-on-primary: #ffffff;
+
+  /* Font */
+  --font-main: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Type Scale */
+  --text-display-xl: 28px;
+  --text-display-lg: 22px;
+  --text-title-md: 16px;
+  --text-body-md: 16px;
+  --text-body-sm: 14px;
+  --text-caption-sm: 13px;
+  --text-badge: 11px;
+
+  /* Radius */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-base: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-section: 64px;
+
+  /* Single Shadow Tier */
+  --shadow-airbnb: rgba(0, 0, 0, 0.02) 0 0 0 1px,
+                   rgba(0, 0, 0, 0.04) 0 2px 6px 0,
+                   rgba(0, 0, 0, 0.10) 0 4px 8px 0;
+}
