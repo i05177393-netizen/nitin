@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Airbnb Style — Vacation Homes & Getaways</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./design-tokens.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--color-canvas);
+      color: var(--color-ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Navigation */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--color-canvas);
+      border-bottom: 1px solid var(--color-hairline-soft);
+      padding: var(--spacing-base) var(--spacing-lg);
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacing-base);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      color: var(--color-primary);
+      font-size: 20px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: -0.4px;
+    }
+
+    .product-tabs {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-lg);
+    }
+
+    .product-tab {
+      position: relative;
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: var(--text-title-md);
+      font-weight: 600;
+      color: var(--color-muted);
+      padding: var(--spacing-sm) 0;
+      cursor: pointer;
+    }
+
+    .product-tab.active {
+      color: var(--color-ink);
+      border-bottom: 2px solid var(--color-ink);
+    }
+
+    .new-tag {
+      position: absolute;
+      top: -4px;
+      right: -28px;
+      background: var(--color-ink);
+      color: var(--color-on-primary);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.32px;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: var(--radius-full);
+    }
+
+    .host-btn {
+      background: transparent;
+      border: 1px solid var(--color-hairline);
+      color: var(--color-ink);
+      font-family: inherit;
+      font-size: var(--text-body-sm);
+      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+    }
+
+    .host-btn:hover {
+      background: var(--color-surface-soft);
+    }
+
+    /* Search Section */
+    .search-wrap {
+      max-width: 850px;
+      margin: var(--spacing-lg) auto 0;
+      padding: 0 var(--spacing-base);
+    }
+
+    .search-pill {
+      display: flex;
+      align-items: center;
+      background: var(--color-canvas);
+      border: 1px solid var(--color-hairline);
+      border-radius: var(--radius-full);
+      box-shadow: var(--shadow-airbnb);
+      padding: 8px 8px 8px 24px;
+      gap: var(--spacing-base);
+    }
+
+    .search-segment {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--color-hairline);
+      padding-right: var(--spacing-base);
+    }
+
+    .search-segment:last-of-type {
+      border-right: none;
+    }
+
+    .search-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-ink);
+    }
+
+    .search-input {
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: var(--text-body-sm);
+      color: var(--color-body);
+      background: transparent;
+      width: 100%;
+    }
+
+    .search-orb {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border: none;
+      border-radius: var(--radius-full);
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .search-orb:active {
+      background: var(--color-primary-active);
+    }
+
+    /* Category Strip */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--spacing-lg) var(--spacing-base) var(--spacing-section);
+    }
+
+    .category-strip {
+      display: flex;
+      gap: var(--spacing-sm);
+      overflow-x: auto;
+      padding-bottom: var(--spacing-base);
+      margin-bottom: var(--spacing-lg);
+      border-bottom: 1px solid var(--color-hairline-soft);
+      scrollbar-width: none;
+    }
+
+    .category-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      white-space: nowrap;
+      border: 1px solid var(--color-hairline);
+      background: var(--color-canvas);
+      color: var(--color-muted);
+      font-family: inherit;
+      font-size: var(--text-body-sm);
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+    }
+
+    .cat-pill.active {
+      background: var(--color-ink);
+      color: var(--color-on-primary);
+      border-color: var(--color-ink);
+    }
+
+    .section-title {
+      font-size: var(--text-display-lg);
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      margin-bottom: var(--spacing-base);
+    }
+
+    /* Property Card Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: var(--spacing-lg) var(--spacing-base);
+    }
+
+    .card {
+      background: var(--color-surface-card);
+      border-radius: var(--radius-md);
+      transition: transform 0.2s ease;
+    }
+
+    .card-photo {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: var(--spacing-md);
+      display: flex;
+      align-items: flex-end;
+      padding: var(--spacing-base);
+    }
+
+    .photo-art {
+      font-size: 42px;
+      opacity: 0.9;
+      user-select: none;
+    }
+
+    .badge-guest {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--color-canvas);
+      color: var(--color-ink);
+      font-size: var(--text-badge);
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: var(--radius-full);
+      box-shadow: var(--shadow-airbnb);
+    }
+
+    .heart-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--color-ink);
+      font-size: 16px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .heart-btn.saved {
+      color: var(--color-primary);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--spacing-sm);
+    }
+
+    .card-title {
+      font-size: var(--text-title-md);
+      font-weight: 600;
+      color: var(--color-ink);
+    }
+
+    .card-rating {
+      font-size: var(--text-body-sm);
+      font-weight: 500;
+      color: var(--color-ink);
+      white-space: nowrap;
+    }
+
+    .card-meta {
+      font-size: var(--text-body-sm);
+      color: var(--color-muted);
+      margin-top: 2px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: var(--spacing-md);
+    }
+
+    .card-price {
+      font-size: var(--text-body-sm);
+      color: var(--color-ink);
+    }
+
+    .card-price strong {
+      font-size: var(--text-title-md);
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: var(--text-body-sm);
+      font-weight: 500;
+      padding: 10px 18px;
+      cursor: pointer;
+    }
+
+    .btn-primary:active {
+      background: var(--color-primary-active);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      place-items: center;
+      padding: var(--spacing-base);
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--color-canvas);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-lg);
+      box-shadow: var(--shadow-airbnb);
+    }
+
+    .modal-title {
+      font-size: var(--text-display-lg);
+      font-weight: 600;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .modal-text {
+      font-size: var(--text-body-sm);
+      color: var(--color-muted);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: var(--spacing-sm);
+      justify-content: flex-end;
+    }
+
+    .btn-secondary {
+      background: var(--color-canvas);
+      color: var(--color-ink);
+      border: 1px solid var(--color-ink);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: var(--text-body-sm);
+      font-weight: 500;
+      padding: 10px 18px;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--color-hairline);
+      background: var(--color-surface-soft);
+      padding: var(--spacing-xl) var(--spacing-base);
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--spacing-base);
+      font-size: var(--text-caption-sm);
+      color: var(--color-muted);
+    }
+
+    @media (max-width: 744px) {
+      .product-tabs,
+      .search-hide-mobile {
+        display: none;
+      }
+
+      .search-segment {
+        border-right: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Nav -->
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span>●</span>
+        <span>airbnb</span>
+      </a>
+
+      <nav class="product-tabs">
+        <button class="product-tab active">Homes</button>
+        <button class="product-tab">Experiences <span class="new-tag">New</span></button>
+        <button class="product-tab">Services <span class="new-tag">New</span></button>
+      </nav>
+
+      <button class="host-btn" onclick="openModal('Become a Host', 'List your space and start welcoming guests worldwide.')">Become a host</button>
+    </div>
+  </header>
+
+  <!-- Pill Search Bar -->
+  <div class="search-wrap">
+    <div class="search-pill">
+      <div class="search-segment">
+        <span class="search-label">Where</span>
+        <input id="searchInput" class="search-input" type="text" placeholder="Search destinations (e.g. Dubai, Bali)" oninput="filterListings()" />
+      </div>
+      <div class="search-segment search-hide-mobile">
+        <span class="search-label">When</span>
+        <input class="search-input" type="text" placeholder="Add dates" readonly />
+      </div>
+      <div class="search-segment search-hide-mobile">
+        <span class="search-label">Who</span>
+        <input class="search-input" type="text" placeholder="Add guests" readonly />
+      </div>
+      <button class="search-orb" aria-label="Search" onclick="filterListings()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div class="category-strip">
+      <button class="cat-pill active" onclick="setCategory('all', this)">All stays</button>
+      <button class="cat-pill" onclick="setCategory('beach', this)">Beachfront</button>
+      <button class="cat-pill" onclick="setCategory('mountain', this)">Cabins</button>
+      <button class="cat-pill" onclick="setCategory('city', this)">City views</button>
+    </div>
+
+    <h1 class="section-title">Inspiration for future getaways</h1>
+
+    <section id="listingsGrid" class="grid"></section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>© 2026 Airbnb Design Demo · Privacy · Terms</div>
+      <div>English (US) · USD ($)</div>
+    </div>
+  </footer>
+
+  <!-- Reservation Modal -->
+  <div id="modal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card">
+      <h2 id="modalTitle" class="modal-title">Reserve stay</h2>
+      <p id="modalText" class="modal-text"></p>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal()">Close</button>
+        <button class="btn-primary" onclick="closeModal()">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const listings = [
+      {
+        title: "Palm Jumeirah, Dubai",
+        meta: "Beachfront villa · 12–17 Dec",
+        price: 220,
+        rating: "4.94",
+        category: "beach",
+        favorite: true,
+        bg: "linear-gradient(135deg, #ffd6df 0%, #ff8fa3 100%)",
+        icon: "🏖️"
+      },
+      {
+        title: "Ubud, Bali",
+        meta: "Tropical jungle pool · 18–23 Dec",
+        price: 145,
+        rating: "4.89",
+        category: "beach",
+        favorite: true,
+        bg: "linear-gradient(135deg, #d8f3dc 0%, #74c69d 100%)",
+        icon: "🌴"
+      },
+      {
+        title: "Zermatt, Switzerland",
+        meta: "Alpine wooden cabin · 2–7 Jan",
+        price: 310,
+        rating: "4.97",
+        category: "mountain",
+        favorite: true,
+        bg: "linear-gradient(135deg, #dceefb 0%, #8ecae6 100%)",
+        icon: "🏔️"
+      },
+      {
+        title: "Downtown, Tokyo",
+        meta: "Minimalist loft · 10–14 Jan",
+        price: 175,
+        rating: "4.86",
+        category: "city",
+        favorite: false,
+        bg: "linear-gradient(135deg, #f3e8ff 0%, #c084fc 100%)",
+        icon: "🏙️"
+      }
+    ];
+
+    let activeCategory = "all";
+
+    function renderListings(items) {
+      const grid = document.getElementById("listingsGrid");
+      if (!items.length) {
+        grid.innerHTML = '<p style="color: var(--color-muted);">No stays match your search.</p>';
+        return;
+      }
+      grid.innerHTML = items.map((item) => `
+        <article class="card">
+          <div class="card-photo" style="background: ${item.bg};">
+            ${item.favorite ? '<span class="badge-guest">Guest favorite</span>' : ''}
+            <button class="heart-btn" aria-label="Save" onclick="this.classList.toggle('saved'); this.textContent = this.classList.contains('saved') ? '♥' : '♡';">♡</button>
+            <span class="photo-art">${item.icon}</span>
+          </div>
+          <div class="card-head">
+            <h2 class="card-title">${item.title}</h2>
+            <span class="card-rating">★ ${item.rating}</span>
+          </div>
+          <p class="card-meta">${item.meta}</p>
+          <div class="card-footer">
+            <span class="card-price"><strong>$${item.price}</strong> night</span>
+            <button class="btn-primary" onclick="openModal('${item.title}', '$${item.price} per night · ${item.meta}')">Reserve</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function setCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      filterListings();
+    }
+
+    function filterListings() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = listings.filter(item => {
+        const matchCat = activeCategory === "all" || item.category === activeCategory;
+        const matchText = !q || item.title.toLowerCase().includes(q) || item.meta.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+      renderListings(filtered);
+    }
+
+    function openModal(title, text) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalText").textContent = text;
+      document.getElementById("modal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modal").classList.remove("open");
+    }
+
+    renderListings(listings);
+  </script>
+</body>
+</html>
